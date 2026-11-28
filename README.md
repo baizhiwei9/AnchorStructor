@@ -12,6 +12,7 @@
 AnchorStructor/              ← 本仓库：只放清单与脚本，不放子库代码
 ├── members.public.toml      公开成员（可随仓库公开）
 ├── members.toml             清单索引
+├── requirements-runtime.txt 全局运行时依赖（第三方库，装一次所有成员共用）
 ├── requirements-dev.txt    公开成员的 -e 安装清单
 ├── bootstrap.sh            公开成员的 clone + venv + 安装 + 验证
 ├── templates/               每库要加的 pyproject 示例
@@ -52,6 +53,24 @@ crontab 那一行不用改，只要里面的解释器就是装过的这个（写
 
 > 子库代码里已经没有任何 `sys.path` / `PYTHONPATH` 自举；
 > 解释器里没装就会 `ModuleNotFoundError`——报这个错就说明没跑过这一步。
+
+## 全局运行时依赖（第三方库）
+
+成员库只解决「跨库 import」；画图、取数、时序这些**第三方运行库**不归成员库带，
+统一声明在 `requirements-runtime.txt`，由 `bootstrap.sh` / `install-system.sh` 先装。
+
+```bash
+PYTHON=/usr/bin/python3 ./install-system.sh --user   # 会先装 requirements-runtime.txt
+python3 -m pip install -r requirements-runtime.txt   # 也可以单独补这一层
+```
+
+补一个库的正确做法是**改 `requirements-runtime.txt` 再跑安装脚本**，不要只在某个子库的
+`requirements.txt` 里加——那只会让「装了 A 库但 B 任务缺包」的坑换个地方出现
+（mplfinance 就曾在 options_utility / techAnly-summary / stock-dashboard 三处各写一遍，
+却从没被任何安装入口装过）。
+
+各成员自己的 `requirements.txt` 仍保留，用于精确版本或可选依赖：
+`python3 -m pip install -r <成员>/requirements.txt`。
 
 ## 公开成员
 

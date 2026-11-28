@@ -1,0 +1,29 @@
+# AnchorStructor · 全局运行时依赖（装一次，所有成员共用）
+#
+# 为什么需要这个文件
+# ---------------
+# `install-system.sh` / `bootstrap.sh` 装的是「成员库本身的打包元数据」
+# （pip install -e <成员>）。被多个成员共用的第三方运行库——画图、取数、时序——
+# 不会因为装了成员就自动齐备；缺哪个，就要等某个任务跑起来才 ModuleNotFoundError。
+# 2026-11-28 的实测就是这一条：mplfinance 在 options_utility / techAnly-summary /
+# stock-dashboard 三处 requirements 里各写一遍，却从没被任何安装入口装过。
+#
+# 所以：第三方运行库在这里声明一次，安装脚本先装它、再装成员。
+# 各成员自己的 requirements.txt 保留（精确版本 / 可选依赖），需要单独装时：
+#   python3 -m pip install -r <成员>/requirements.txt
+#
+# 版本取下限不 pin：跨成员取交集的最低可用版本，能同时满足各库即可。
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+requests>=2.28
+matplotlib>=3.7        # 图表
+mplfinance>=0.12       # K 线 / 偏度轨子图（options_utility、techAnly-summary）
+akshare>=1.12          # A 股取数
+tushare>=1.4           # A 股取数主通道（需 token）
+pyarrow>=14.0          # parquet 分片缓存
+PyYAML>=6.0
+statsmodels>=0.14
+Pillow>=10.0
+vmdpy>=0.2

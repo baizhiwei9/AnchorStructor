@@ -36,6 +36,16 @@ fi
 echo "== 解释器：$("$PYTHON" -c 'import sys; print(sys.executable)')"
 echo "== 版本：$("$PYTHON" -V 2>&1)"
 
+# ---- 全局运行时依赖：先装一次，所有成员共用（画图/取数/时序等第三方库）----
+# 只装成员库本身不会带上它们；缺哪个就在某个任务里 ModuleNotFoundError。
+RUNTIME_REQ="$ROOT/requirements-runtime.txt"
+if [ -f "$RUNTIME_REQ" ]; then
+  echo "== 安装全局运行时依赖（requirements-runtime.txt）"
+  "$PYTHON" -m pip "${PIP_ARGS[@]}" -r "$RUNTIME_REQ"
+else
+  echo "-- 未找到 requirements-runtime.txt，跳过全局运行时依赖"
+fi
+
 # ---- 成员目录：公开成员固定三个；私有成员从本地 members.private.toml 里取 ----
 REPOS=(multi-agent options_utility techAnly-summary)
 if [ -f members.private.toml ]; then
