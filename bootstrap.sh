@@ -26,6 +26,10 @@ if [ ! -x .venv/bin/python ]; then
 fi
 . .venv/bin/activate
 python -m pip install -U pip -q
+if [ -f requirements-runtime.txt ]; then
+  echo "== 安装全局运行时依赖（requirements-runtime.txt）"
+  pip install -r requirements-runtime.txt
+fi
 echo "== 安装公开成员（可编辑模式）"
 pip install -r requirements-dev.txt "$@"
 
