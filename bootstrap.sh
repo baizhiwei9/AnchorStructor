@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 OWNER="${ANCHORSTRUCTOR_OWNER:-baizhiwei9}"
 
-REPOS=(multi-agent options_utility techAnly-summary)
+REPOS=(multi-agent options_utility techAnly-summary async-dashboard)
 
 for repo in "${REPOS[@]}"; do
   if [ -d "$repo/.git" ]; then
@@ -37,7 +37,7 @@ echo "== 验证：从 /tmp 里 import，证明不依赖当前目录"
 cd /tmp
 python - <<'PY'
 import importlib.util
-names = ["multi_agent", "alert", "calc", "option_pcr", "cli", "charts", "topology"]
+names = ["multi_agent", "alert", "calc", "option_pcr", "cli", "charts", "topology", "async_dashboard"]
 ok = 0
 for name in names:
     spec = importlib.util.find_spec(name)
