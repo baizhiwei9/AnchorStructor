@@ -45,3 +45,10 @@ visibility = "public"
 role = "site"
 import = ["（HTML 站点，不参与 Python 打包）"]
 state = "registered"
+[members.async-dashboard]
+repo = "baizhiwei9/async-dashboard"
+visibility = "public"
+role = "library"
+distribution = "anchorstructor-async-dashboard"
+import = ["async_dashboard"]
+state = "verified"
