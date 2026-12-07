@@ -5,6 +5,9 @@
 
 # 私有成员清单 / 私有模板：名字、URL、安装路径只留本地
 templates.private/
+members.private.toml
+requirements.private.txt
+bootstrap.private.sh
 
 __pycache__/
 *.pyc
